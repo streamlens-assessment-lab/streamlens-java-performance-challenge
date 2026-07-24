@@ -48,6 +48,27 @@ the report are not timed.
 3. Do not merge, rebase, pull, or otherwise update this candidate branch from
    the upstream default branch. The assessment compares baseline-v6..candidate,
    so later upstream changes are out of scope.
+
+> **Common CI scope error:** GitHub can show only Analyzer.java in your pull
+> request because it compares against main. The scorer compares
+> baseline-v6..candidate instead. If CI reports a protected workflow or
+> documentation path as changed, your branch was probably created from main.
+> Do not edit the workflow to make the error disappear.
+>
+> Before recording your final SHA, create a fresh branch from baseline-v6 and
+> transfer only the permitted work:
+>
+> ~~~sh
+> git fetch upstream --tags
+> git switch --detach baseline-v6
+> git switch -c optimize-analyzer-v6
+> git cherry-pick <your-candidate-commit-sha>
+> git diff --name-only baseline-v6..HEAD
+> ~~~
+>
+> The last command must list only Analyzer.java and OPTIMIZATION.md. If you
+> already recorded the final SHA, do not change it; tell the interviewer and
+> follow the session policy instead.
 4. Confirm the environment and collect starting evidence:
 
    ~~~sh
@@ -193,6 +214,27 @@ What matters is that you understand and own the submitted work.
 3. Не робіть merge, rebase, pull і не оновлюйте кандидатську гілку з upstream
    default branch. Перевірка порівнює baseline-v6..candidate; пізніші зміни
    upstream виходять за межі дозволеного scope.
+
+> **Поширена scope-помилка CI:** GitHub може показувати у pull request лише
+> Analyzer.java, бо порівнює його з main. Scorer натомість порівнює
+> baseline-v6..candidate. Якщо CI повідомляє про зміну protected workflow або
+> документації, імовірно, гілку було створено від main. Не редагуйте workflow,
+> щоб приховати цю помилку.
+>
+> До фіксації фінального SHA створіть нову гілку від baseline-v6 і перенесіть
+> лише дозволену роботу:
+>
+> ~~~sh
+> git fetch upstream --tags
+> git switch --detach baseline-v6
+> git switch -c optimize-analyzer-v6
+> git cherry-pick <your-candidate-commit-sha>
+> git diff --name-only baseline-v6..HEAD
+> ~~~
+>
+> Остання команда має показати лише Analyzer.java та OPTIMIZATION.md. Якщо ви
+> вже зафіксували фінальний SHA, не змінюйте його; повідомте інтерв'юера й
+> дотримуйтеся правил сесії.
 4. Перевірте середовище та зафіксуйте початкові дані:
 
    ~~~sh

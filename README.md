@@ -74,6 +74,14 @@ candidate branch from the upstream default branch; that branch later carries
 mutable activation metadata. Scope validation compares `baseline-v6..candidate`
 and permits only these two paths.
 
+> **Avoid the common CI scope failure.** A pull request can show only
+> `Analyzer.java` against `main`, while the scorer always compares
+> `baseline-v6..candidate`. If CI reports a protected workflow or documentation
+> path as changed, the candidate branch was probably created from `main`. Do not
+> edit the workflow: create a fresh branch from `baseline-v6` and transfer only
+> the two permitted deliverables. [`CANDIDATE_GUIDE.md`](CANDIDATE_GUIDE.md)
+> contains the exact recovery steps and the timer rule.
+
 CI first checks scope, the safe-JDK source policy, and correctness. It then builds
 a fresh immutable-baseline tree with only those two candidate overlays and runs
 fixed trusted commands in a restricted, digest-pinned container. Each assessment
